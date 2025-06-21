@@ -1,133 +1,36 @@
-import TopHRHitters from '../../components/TopHRHitters';
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>MLB - Box2Board</title>
-  <link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-  <header>
-    <a href="/"><img src="../logo.png" alt="Box2Board Logo" style="height: 80px;"></a>
-  </header>
+import TopHRHitters from '@/components/TopHRHitters';
 
-  <main>
-    <section class="page-intro">
-      <h1>MLB Dashboard</h1>
-      <p>Daily MLB insights, streaks, and stat-based betting edges — all in one place.</p>
-    </section>
-
-    <section class="mlb-section">
-      <h2>Today’s Games</h2>
-      <p><em>Game odds and matchups will go here. (Automated or manual input)</em></p>
-    </section>
-
-    <section class="mlb-section">
-      <h2>Hot Streaks</h2>
-      <p><em>Teams and players trending up.</em></p>
-    </section>
-
-    <section class="mlb-section">
-      <h2>Top Hitters</h2>
-      <p><em>Based on multi-hit games, OBP trends, etc.</em></p>
-    </section>
-
-  <section>
-  <h2>Home Run Watch</h2>
-  <p>Who’s due, who’s locked in.</p>
-  <TopHRHitters />
-</section>
-  <section class="top-hr-hitters">
-  <h2>Today's Top 20 Home Run Hitters</h2>
-  <ul id="hr-list">
-    <li>Loading...</li>
-  </ul>
-</section>
-import { useEffect, useState } from 'react';
-
-export default function TopHRHitters() {
-  const [hitters, setHitters] = useState([]);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    fetch('/api/top-hr-hitters')
-      .then((res) => res.json())
-      .then((data) => setHitters(data))
-      .catch(() => setError(true));
-  }, []);
-
+export default function MLBPage() {
   return (
-    <section>
-      <h2>Home Run Watch</h2>
-      <p><em>Who’s due, who’s locked in.</em></p>
-      <h3>Today's Top 20 Home Run Hitters</h3>
+    <main style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
+      <h1>MLB Insights</h1>
 
-      {error ? (
-        <p>Error loading hitters.</p>
-      ) : (
-        <ul>
-          {hitters.map((hitter, index) => (
-            <li key={index}>
-              {index + 1}. {hitter.name} ({hitter.team}) – {hitter.homeRuns} HRs
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+      <section style={{ marginBottom: '2rem' }}>
+        <h2>Hot Streaks</h2>
+        <p><em>Teams and players trending up.</em></p>
+      </section>
+
+      <section style={{ marginBottom: '2rem' }}>
+        <h2>Top Hitters</h2>
+        <p><em>Based on multi-hit games, OBP trends, etc.</em></p>
+      </section>
+
+      <section style={{ marginBottom: '2rem' }}>
+        <h2>Home Run Watch</h2>
+        <p><em>Who’s due, who’s locked in.</em></p>
+        <h3>Today's Top 20 Home Run Hitters</h3>
+        <TopHRHitters />
+      </section>
+
+      <section style={{ marginBottom: '2rem' }}>
+        <h2>Pitching Matchups</h2>
+        <p><em>Today’s key arms, strikeout props, and matchups to monitor.</em></p>
+      </section>
+
+      <section style={{ marginBottom: '2rem' }}>
+        <h2>Visual Trends (Coming Soon)</h2>
+        <p><em>Custom Box2Board visuals and prop heat maps coming soon.</em></p>
+      </section>
+    </main>
   );
 }
-    </section>
-
-    <section class="mlb-section">
-      <h2>Pitching Matchups</h2>
-      <p><em>Today’s key arms, strikeout props, and matchups to monitor.</em></p>
-    </section>
-
-    <section class="mlb-section">
-      <h2>Visual Trends (Coming Soon)</h2>
-      <p><em>Custom Box2Board visuals and prop heat maps coming soon.</em></p>
-    </section>
-  <h2 class="page-title">🏆 2025 MLB Home Run Leaders</h2>
-<div id="hr-leaders">Loading...</div>
-
-<script>
-  const realUrl = encodeURIComponent("https://statsapi.mlb.com/api/v1/stats/leaders?leaderCategories=homeRuns&season=2025&limit=25&sportId=1");
-  const proxyUrl = `https://api.allorigins.win/get?url=${realUrl}`;
-
-  fetch(proxyUrl)
-    .then(response => response.json())
-    .then(data => {
-      const parsed = JSON.parse(data.contents); // contents is a string
-      const leaders = parsed.stats[0].leaders;
-      let html = '<table class="hr-table"><thead><tr><th>#</th><th>Player</th><th>Team</th><th>HR</th></tr></thead><tbody>';
-      leaders.forEach((player, index) => {
-        html += `
-          <tr>
-            <td>${index + 1}</td>
-            <td>${player.person.fullName}</td>
-            <td>${player.team.name}</td>
-            <td>${player.value}</td>
-          </tr>`;
-      });
-      html += '</tbody></table>';
-      document.getElementById("hr-leaders").innerHTML = html;
-    })
-    .catch(error => {
-      console.error("Fetch error:", error);
-      document.getElementById("hr-leaders").innerText = "Could not load data.";
-    });
-</script>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-left">
-      &copy; 2025 Box2Board. All rights reserved.
-    </div>
-    <div class="footer-right">
-      <a href="https://your-substack-link" target="_blank">Newsletter</a> |
-      <a href="#">Contact</a> |
-      <a href="#">Disclaimer</a>
-    </div>
-  </footer>
-</body>
-</html>
